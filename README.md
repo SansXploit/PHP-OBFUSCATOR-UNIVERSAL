@@ -1,49 +1,160 @@
-<div align="center">
-  <img src="https://raw.githubusercontent.com/SansXploit/Mini-Shell-403/refs/heads/main/SansXploit.png" alt="SansXploit Logo" width="220" />
+<div align="center">  <img src="https://raw.githubusercontent.com/SansXploit/Mini-Shell-403/refs/heads/main/SansXploit.png" alt="SansXploit Logo" width="200" />  <h1>PHP OBFUSCATOR UNIVERSAL</h1>  <p><strong>Advanced PHP Source Code Obfuscation Engine</strong></p>  <p>
+    Token-Based Transformation · Multi-Layer Encoding · Syntax Validation
+  </p>  <img src="https://img.shields.io/badge/PHP-7.4%20%7C%208.x-777BB4?style=flat-square&logo=php&logoColor=white" />
+  <img src="https://img.shields.io/badge/Architecture-Tokenizer-00ADD8?style=flat-square" />
+  <img src="https://img.shields.io/badge/Encoding-5%20Modes-8A2BE2?style=flat-square" />
+  <img src="https://img.shields.io/badge/Verification-SHA--256-orange?style=flat-square" />
+  <img src="https://img.shields.io/badge/Dependencies-Zero-success?style=flat-square" />  <br />Developed by "SansXploit" (https://github.com/SansXploit)
 
-  <h1>🔐 PHP Obfuscator Universal</h1>
+  <br />"Documentation" (#-documentation) · "Features" (#-core-features) · "Installation" (#-installation) · "Usage" (#-usage)
 
-  <p>
-    <strong>Engine Obfuskasi & Proteksi Kode Sumber PHP Berbasis Tokenizer dengan Verifikasi Sintaks Otomatis</strong>
-  </p>
+</div>---
 
-  <p>
-    <a href="https://github.com/SansXploit/PHP-OBFUSCATOR-UNIVERSAL">
-      <img src="https://img.shields.io/badge/PHP-7.4%20%7C%208.x-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP Version" />
-    </a>
-    <img src="https://img.shields.io/badge/CLI-Tool-2EA44F?style=for-the-badge&logo=gnubash&logoColor=white" alt="CLI Tool" />
-    <img src="https://img.shields.io/badge/Integrity-SHA--256-FF6B00?style=for-the-badge&logo=shield&logoColor=white" alt="SHA-256 Integrity" />
-    <a href="https://github.com/SansXploit">
-      <img src="https://img.shields.io/badge/Author-SansXploit-critical?style=for-the-badge" alt="Author" />
-    </a>
-  </p>
-</div>
+"01" — Overview
 
----
+PHP Obfuscator Universal is a lightweight, zero-dependency PHP source code protection engine designed to transform readable PHP source code into an obfuscated representation.
 
-## 📖 Tentang Proyek
+Built on PHP's native "token_get_all()" tokenizer, it performs structured source-code transformation without relying on fragile regular-expression replacements.
 
-**PHP Obfuscator Universal** adalah *command-line tool* ringan tanpa dependensi eksternal (*zero-dependency*) yang dirancang untuk mengamankan kode sumber PHP dari pembacaan langsung maupun modifikasi tidak sah. 
+The engine focuses on preserving PHP syntax while introducing multiple layers of obfuscation, making direct source inspection and casual code modification significantly more difficult.
 
-Berbeda dari obfuscator berbasis *regex* biasa yang rentan merusak struktur kode, alat ini memanfaatkan **PHP Native Tokenizer (`token_get_all`)** untuk membedah struktur sintaks secara akurat, memastikan logika program tetap berjalan identik sebelum dan sesudah proses pengacakan.
+«Transform your source. Preserve your logic. Protect your implementation.»
 
----
+"02" — Core Features
 
-## ✨ Fitur Utama
+Feature| Description
+Multi-Mode Encoding| Five encoding techniques for string literals.
+Protection Levels| Three configurable obfuscation levels.
+Token-Based Engine| Uses PHP Native Tokenizer.
+Variable Renaming| Intelligent variable name transformation with safety checks.
+Syntax Validation| Automatic PHP syntax verification.
+Token Verification| Structural token comparison with "--verify".
+SHA-256 Fingerprint| Tamper-evident ownership fingerprint.
+Zero Dependencies| No external PHP libraries required.
 
-* **5 Mode Encoding String:** Mendukung pengacakan literal string (termasuk karakter *escape* seperti `\n`, `\t`, dan string pendek) ke dalam format **Hexadecimal**, **Octal (3-digit padded)**, **Unicode**, **Base64**, atau **Mix (kombinasi acak)**.
-* **3 Tingkat Proteksi (`light`, `medium`, `heavy`):** Sesuaikan kebutuhan mulai dari penyamaran string dasar, pengacakan nama variabel, hingga injeksi *whitespace* dan komentar acak yang aman bagi sintaks.
-* **Smart Variable Renaming & Safety Guard:** Secara otomatis melindungi variabel superglobal (`$_GET`, `$_POST`, `$_SERVER`, `$this`, dll.) serta mendeteksi pola dinamis berisiko (`assert`, `extract`, `$$var`, *variable variables*) agar skrip tidak *crash*.
-* **Built-in Syntax & Token Verifier:** Menjalankan pemeriksaan `php -l` otomatis sebelum menulis file output dan membandingkan integritas struktur token melalui flag `--verify`.
-* **Tamper-Evident Ownership Watermark:** Menyematkan *fingerprint* **SHA-256** unik milik **SansXploit** di akhir hasil *build* untuk mendeteksi perubahan tidak sah pada file.
+String Encoding Engine
 
----
+Supports five encoding modes:
 
-## 🚀 Instalasi & Persyaratan
+- "hex" — Hexadecimal representation.
+- "octal" — Three-digit padded octal encoding.
+- "unicode" — Unicode-based representation.
+- "b64" — Base64 encoding.
+- "mix" — Randomized combination of supported encoding methods.
 
-* **PHP CLI** versi `7.4` atau `8.x` dengan ekstensi `tokenizer` aktif (aktif secara default di sebagian besar instalasi PHP).
+Protection Levels
 
-```bash
+Level| Protection
+"light"| Basic string obfuscation.
+"medium"| String encoding and variable renaming.
+"heavy"| Advanced transformation with randomized whitespace and comments.
+
+Intelligent Safety Mechanism
+
+The engine incorporates safety checks to reduce the risk of breaking application logic.
+
+- Preserves PHP superglobals.
+- Protects "$this" and reserved identifiers.
+- Detects dynamic variable patterns.
+- Handles potentially unsafe transformations.
+- Validates generated output before writing.
+
+Integrity & Ownership
+
+Every generated build can include a unique SHA-256 ownership fingerprint associated with SansXploit.
+
+The built-in verification mechanism helps identify modifications to generated output.
+
+Note: A SHA-256 fingerprint is an integrity indicator, not encryption or a guarantee against tampering.
+
+"03" — Installation
+
+Requirements
+
+- PHP CLI "7.4" or newer.
+- PHP Tokenizer extension enabled.
+- Terminal access.
+
+Clone Repository
+
 git clone https://github.com/SansXploit/PHP-OBFUSCATOR-UNIVERSAL.git
+
 cd PHP-OBFUSCATOR-UNIVERSAL
+
+Verify Installation
+
 php phpobf.php --help
+
+"04" — Usage
+
+Run the obfuscator using PHP CLI:
+
+php phpobf.php [options] <input.php> [output.php]
+
+For available options and configuration:
+
+php phpobf.php --help
+
+"05" — Project Architecture
+
+The engine follows a token-oriented transformation workflow:
+
+PHP SOURCE
+    |
+    v
+TOKEN EXTRACTION
+    |
+    v
+TOKEN ANALYSIS
+    |
+    v
+SAFETY CHECKS
+    |
+    v
+OBFUSCATION ENGINE
+    |
+    v
+STRING ENCODING
+    |
+    v
+VARIABLE TRANSFORMATION
+    |
+    v
+SYNTAX VALIDATION
+    |
+    v
+INTEGRITY VERIFICATION
+    |
+    v
+OBFUSCATED OUTPUT
+
+"06" — Compatibility
+
+Component| Support
+PHP 7.4| Supported
+PHP 8.x| Supported
+PHP CLI| Required
+Tokenizer| Required
+External Dependencies| None
+
+"07" — Disclaimer
+
+PHP Obfuscator Universal is intended for legitimate source-code protection, intellectual property protection, and software development purposes.
+
+Obfuscation does not provide absolute security. Determined analysts may still reverse engineer transformed code.
+
+Always maintain an original, readable backup of your source files.
+
+"08" — Credits
+
+<div align="center">  <img src="https://raw.githubusercontent.com/SansXploit/Mini-Shell-403/refs/heads/main/SansXploit.png" width="100" />  <h3>SansXploit</h3>Independent Security Researcher & Developer
+
+"GitHub Profile" (https://github.com/SansXploit)
+
+  <br /><sub>Built with PHP. Engineered with precision.</sub>
+
+</div>---
+
+<div align="center">
+  <sub>© SansXploit — PHP Obfuscator Universal</sub>
+</div>
