@@ -9,7 +9,6 @@
   <img src="https://img.shields.io/badge/PHP-7.4%20%7C%208.x-777BB4?style=for-the-badge&logo=php&logoColor=white" />
   <img src="https://img.shields.io/badge/Architecture-Tokenizer-00ADD8?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Encoding-5%20Modes-8A2BE2?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Watermark-SHA--256-orange?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Dependencies-Zero-success?style=for-the-badge" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" />
 
