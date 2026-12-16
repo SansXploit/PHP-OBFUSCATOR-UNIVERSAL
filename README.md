@@ -45,7 +45,6 @@ Most obfuscators lean on fragile regex hacks that break on edge cases. This engi
 | 🔁 **Variable Renaming** | Smart renaming with built-in safety checks |
 | ✅ **Syntax Validation** | Automatic verification post-transformation |
 | 🔍 **Token Verification** | Structural comparison via `--verify` |
-| 🏷️ **SHA-256 Watermark** | Embeds a unique signature in generated output |
 | 📦 **Zero Dependencies** | Pure PHP, nothing else required |
 
 ### 🔤 String Encoding Modes
