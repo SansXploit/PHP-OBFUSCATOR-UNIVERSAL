@@ -44,6 +44,6 @@ Berbeda dari obfuscator berbasis *regex* biasa yang rentan merusak struktur kode
 * **PHP CLI** versi `7.4` atau `8.x` dengan ekstensi `tokenizer` aktif (aktif secara default di sebagian besar instalasi PHP).
 
 ```bash
-git clone [https://github.com/SansXploit/PHP-OBFUSCATOR-UNIVERSAL.git](https://github.com/SansXploit/PHP-OBFUSCATOR-UNIVERSAL.git)
+git clone https://github.com/SansXploit/PHP-OBFUSCATOR-UNIVERSAL.git
 cd PHP-OBFUSCATOR-UNIVERSAL
 php phpobf.php --help
