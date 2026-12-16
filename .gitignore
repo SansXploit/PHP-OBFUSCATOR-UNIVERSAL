@@ -1,0 +1,4 @@
+*.bak
+*.log
+*.out.php
+.DS_Store
